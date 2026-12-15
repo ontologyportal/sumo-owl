@@ -1,0 +1,8 @@
+<configuration>
+  <appender name="F" class="ch.qos.logback.core.FileAppender">
+    <file>owlapi-warnings.log</file>
+    <encoder><pattern>%-5level %logger{20} - %msg%n</pattern></encoder>
+  </appender>
+  <logger name="org.semanticweb.owlapi.rdf.rdfxml.parser.OWLRDFConsumer" level="ERROR"/>
+  <root level="WARN"><appender-ref ref="F"/></root>
+</configuration>
