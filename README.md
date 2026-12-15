@@ -119,27 +119,6 @@ OWL 2 DL global restrictions instead of emitting an ontology reasoners must reje
 - Self-referential or malformed decompositions (a class partitioned into itself) are
   skipped.
 
-## Consistency
-
-Translating SUMO to OWL and running HermiT on it found contradictions in SUMO itself:
-rules that used relations outside their declared argument types, and class axioms that
-made 189 classes unsatisfiable (for example, three upper-level rules together meant that
-no organization could be a cognitive agent).  Each was
-traced to a contradiction that SUMO's own first-order axioms entail, and fixed in the
-SUO-KIF source in
-[ontologyportal/sumo@12426cd7](https://github.com/ontologyportal/sumo/commit/12426cd7).
-Among the changes:
-
-- An investment and a financial account are kinds of `Agreement`; an investment is backed
-  by a physical asset.
-- Stock indices are functions from a collection of stocks to a number, one per index,
-  replacing the `benchmark` relation.
-- Side effects are the ternary `sideEffectState` and `sideEffectProcess`, which take the
-  kind of `Organism` as an argument, since the same medicine affects different organisms
-  differently.
-- Only cognitive `Animal`s must have an emotional state, so organizations can be
-  cognitive agents.
-- `CommercialFarm` is a `Farm` run by a `Business`.
 
 ## Validation
 
