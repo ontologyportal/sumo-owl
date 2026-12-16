@@ -35,7 +35,7 @@ others.
 ## How SUMO is translated
 
 The translation is done by `sumo translate --owl` in
-[sigma-rs](https://github.com/ontologyportal/sigma-rs) (module `crates/core/src/trans/owl/`).
+[sigma-rs](https://github.com/ontologyportal/sigma-rs) (`Session::to_owl` in `crates/sdk/src/session/owl/`).
 Each SUO-KIF sentence is translated only if it has an exact OWL 2 DL counterpart; all
 others are skipped and counted.  Nothing is approximated: every OWL axiom is entailed
 by the SUO-KIF it came from.

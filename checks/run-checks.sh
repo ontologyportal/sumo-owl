@@ -45,8 +45,10 @@ for n in "${@:-Merge Merge-Mid SUMO}"; do
     if [ -z "${NO_CLASSIFY:-}" ]; then
       "${J[@]}" OwlCheck "$name.ofn" --reason || status=1
     fi
-    "${J[@]}" AllSat "$name.ofn" | tee /dev/stderr | grep -q "ALL CLASSES SATISFIABLE" || status=1
-    "${J[@]}" MultiType "$name.ofn" | tee /dev/stderr | grep -q " 0 clashes" || status=1
+    out="$("${J[@]}" AllSat "$name.ofn")"; echo "$out"
+    grep -q "ALL CLASSES SATISFIABLE" <<<"$out" || status=1
+    out="$("${J[@]}" MultiType "$name.ofn")"; echo "$out"
+    grep -q " 0 clashes" <<<"$out" || status=1
   done
 done
 [ "$status" = 0 ] && echo "ALL CHECKS PASSED" || echo "SOME CHECK FAILED"
