@@ -1,2 +1,3 @@
 checks/.build/
 owlapi-warnings.log
+node_modules/

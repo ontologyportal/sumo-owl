@@ -34,8 +34,11 @@ others.
 
 ## How SUMO is translated
 
-The translation is done by `sumo translate --owl` in
-[sigma-rs](https://github.com/ontologyportal/sigma-rs) (`Session::to_owl` in `crates/sdk/src/session/owl/`).
+The translation is done by the `sumo-owl` Node.js program in this repository
+(`src/`), which uses [sigma-rs](https://github.com/ontologyportal/sigma-rs) through its
+[`sigmakee`](https://www.npmjs.com/package/sigmakee) npm package to parse and validate the
+SUO-KIF and to answer taxonomy questions (is a term a class, does a relation descend
+from `BinaryRelation`).
 Each SUO-KIF sentence is translated only if it has an exact OWL 2 DL counterpart; all
 others are skipped and counted.  Nothing is approximated: every OWL axiom is entailed
 by the SUO-KIF it came from.
@@ -158,21 +161,41 @@ Set `NO_CLASSIFY=1` to skip full classification, which dominates the run time.
 
 ## Regenerating
 
-Build [sigma-rs](https://github.com/ontologyportal/sigma-rs) (the OWL exporter is
-[ontologyportal/sigma-rs#288](https://github.com/ontologyportal/sigma-rs/pull/288) until it
-is merged) and, from a clone of [ontologyportal/sumo](https://github.com/ontologyportal/sumo):
+`sumo-owl` needs Node.js 22 or later and a `sigmakee` release with
+`Session.rootSentences()`, `symbolKinds()` and `hasAncestor()`.  From this directory:
 
 ```bash
-sumo --no-db -f Merge.kif translate --owl > Merge.owl
-sumo --no-db -f Merge.kif -f Mid-level-ontology.kif translate --owl=functional > Merge-Mid.ofn
+npm install
+npm test
 ```
 
-`--owl` writes RDF/XML, `--owl=functional` Functional-Style Syntax; with `-v`, the number
-of sentences translated and skipped is logged.  For the full SUMO, pass every constituent
-of the `SUMO` knowledge base in `config.xml` with `-f`, or use `-c` to load them from
-`config.xml` directly.  The exporter writes `http://www.ontologyportal.org/SUMO.owl` as the
-ontology IRI; the published `Merge.owl` and `Merge-Mid.owl` have their ontology IRI and
-description changed to name the subset they contain.
+Then, from a clone of [ontologyportal/sumo](https://github.com/ontologyportal/sumo):
+
+```bash
+npx sumo-owl Merge.kif > Merge.owl
+npx sumo-owl -s functional Merge.kif Mid-level-ontology.kif > Merge-Mid.ofn
+```
+
+(run `npx` from this directory, or `npm install -g` it, or give the path to
+`bin/sumo-owl.js`).  Arguments are KIF files or directories, whose `.kif` files are all
+loaded.  `-s rdfxml` (the default) writes RDF/XML, `-s functional` Functional-Style
+Syntax, `-o FILE` writes to a file, and `-i IRI` sets the ontology IRI (default
+`http://www.ontologyportal.org/SUMO.owl`).  The number of sentences translated and
+skipped is printed to standard error, after any load diagnostics (`-q` hides those).
+For the full SUMO, pass every constituent of the `SUMO` knowledge base in `config.xml`.
+The published `Merge.owl` and `Merge-Mid.owl` have their ontology IRI and description
+changed to name the subset they contain.
+
+The exporter can also be used as a library:
+
+```js
+import { loadKb, toOwl } from "sumo-owl";
+
+const { kb } = await loadKb(["Merge.kif"]);
+const { text, stats } = toOwl(kb, { syntax: "functional" });
+```
+
+`toOwl` takes any `sigmakee/sdk` `Session` with the KB loaded.
 
 ## License
 

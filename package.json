@@ -1,0 +1,36 @@
+{
+  "name": "sumo-owl",
+  "version": "1.0.0",
+  "description": "Translate the OWL 2 DL fragment of SUMO (SUO-KIF) to RDF/XML or OWL Functional-Style Syntax, using sigmakee",
+  "license": "GPL-3.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "sumo-owl": "./bin/sumo-owl.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "sigmakee": "^2.4.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ontologyportal/sumo-owl.git"
+  },
+  "keywords": [
+    "sumo",
+    "suo-kif",
+    "owl",
+    "ontology"
+  ]
+}
