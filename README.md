@@ -161,8 +161,8 @@ Set `NO_CLASSIFY=1` to skip full classification, which dominates the run time.
 
 ## Regenerating
 
-`sumo-owl` needs Node.js 22 or later and a `sigmakee` release with
-`Session.rootSentences()`, `symbolKinds()` and `hasAncestor()`.  From this directory:
+`sumo-owl` needs Node.js 22 or later and `sigmakee` 2.4.4 or later (the first release
+with `Session.rootSentences()`, `symbolKinds()` and `hasAncestor()`).  From this directory:
 
 ```bash
 npm install
