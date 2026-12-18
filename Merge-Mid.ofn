@@ -5,7 +5,7 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 
 Ontology(<http://www.ontologyportal.org/Merge-Mid.owl>
-Annotation(rdfs:comment "The fragment of SUMO's upper and mid-level ontologies (Merge.kif and Mid-level-ontology.kif) expressible in OWL 2 DL, translated from SUO-KIF (ontologyportal/sumo commit 12426cd7) by sigmakee-rs.  The SUO-KIF source at www.ontologyportal.org is authoritative; axioms with no OWL 2 DL counterpart are omitted.  Terms use the http://www.ontologyportal.org/SUMO.owl# namespace in every SUMO OWL file."@en)
+Annotation(rdfs:comment "The fragment of SUMO's upper and mid-level ontologies (Merge.kif and Mid-level-ontology.kif) expressible in OWL 2 DL, translated from SUO-KIF (ontologyportal/sumo commit bfc40bd1) by sumo-owl with sigmakee-rs.  The SUO-KIF source at www.ontologyportal.org is authoritative; axioms with no OWL 2 DL counterpart are omitted.  Terms use the http://www.ontologyportal.org/SUMO.owl# namespace in every SUMO OWL file."@en)
 
 Declaration(Class(:ACPowerSource))
 Declaration(Class(:AMFMAlarmClock))
@@ -11005,8 +11005,6 @@ ClassAssertion(:PartialOrderingRelation :subOrganization)
 ClassAssertion(:PartialOrderingRelation :subProcess)
 ClassAssertion(:PartialOrderingRelation :subclass)
 ClassAssertion(:PartialOrderingRelation :subrelation)
-ClassAssertion(:PartialOrderingRelation :subsumesContentClass)
-ClassAssertion(:PartialOrderingRelation :subsumesContentInstance)
 ClassAssertion(:PartialOrderingRelation :temporalPart)
 ClassAssertion(:PartialValuedRelation :AfternoonFn)
 ClassAssertion(:PartialValuedRelation :AttrFn)
@@ -11175,6 +11173,8 @@ ClassAssertion(:ReflexiveRelation :overlapsSpatially)
 ClassAssertion(:ReflexiveRelation :overlapsTemporally)
 ClassAssertion(:ReflexiveRelation :subGraph)
 ClassAssertion(:ReflexiveRelation :subString)
+ClassAssertion(:ReflexiveRelation :subsumesContentClass)
+ClassAssertion(:ReflexiveRelation :subsumesContentInstance)
 ClassAssertion(:RelationExtendedToQuantities :greaterThan)
 ClassAssertion(:RelationExtendedToQuantities :greaterThanOrEqualTo)
 ClassAssertion(:RelationExtendedToQuantities :lessThan)
@@ -11650,6 +11650,8 @@ ClassAssertion(:TotalValuedRelation :starts)
 ClassAssertion(:TotalValuedRelation :stringConcatenation)
 ClassAssertion(:TotalValuedRelation :stringLength)
 ClassAssertion(:TotalValuedRelation :subString)
+ClassAssertion(:TotalValuedRelation :subsumesContentClass)
+ClassAssertion(:TotalValuedRelation :subsumesContentInstance)
 ClassAssertion(:TotalValuedRelation :time)
 ClassAssertion(:TotalValuedRelation :transactionAmount)
 ClassAssertion(:TraitAttribute :Greedy)
@@ -11695,6 +11697,8 @@ ClassAssertion(:TransitiveRelation :subField)
 ClassAssertion(:TransitiveRelation :subGraph)
 ClassAssertion(:TransitiveRelation :subPlan)
 ClassAssertion(:TransitiveRelation :subProposition)
+ClassAssertion(:TransitiveRelation :subsumesContentClass)
+ClassAssertion(:TransitiveRelation :subsumesContentInstance)
 ClassAssertion(:TransitiveRelation :successorAttributeClosure)
 ClassAssertion(:TransitiveRelation :successorClass)
 ClassAssertion(:TransitiveRelation :superficialPart)
@@ -23707,7 +23711,7 @@ ascribed to everything which has the first argument ascribed to it."@en)
 AnnotationAssertion(rdfs:comment :subCollection "(subCollection ?COLL1 ?COLL2) means that
 the Collection ?COLL1 is a proper part of the Collection ?COLL2."@en)
 AnnotationAssertion(rdfs:comment :subField "(subField ?FIELD1 ?FIELD2) means that ?FIELD1 is a proper
-part of the  ?FIELD2.  For example, Physiology is a subField of
+part of the ?FIELD2.  For example, Physiology is a subField of
 Biology."@en)
 AnnotationAssertion(rdfs:comment :subGraph "The relation between two Graphs when one
 Graph is a part of the other. (subGraph ?GRAPH1 ?GRAPH2) means
@@ -23780,7 +23784,9 @@ instances, the Predicate subsumesContentInstance can be used.  Note
 that subsumesContentClass is needed in many cases.  Consider, for
 example, the relation between the King James edition of the Bible and its
 Book of Genesis.  This relation holds for every copy of this edition and
-not just for a single instance."@en)
+not just for a single instance.  The relation is not antisymmetric: two
+distinct classes, such as the English and Russian editions of a novel,
+each subsume the content of the other (see equivalentContentClass)."@en)
 AnnotationAssertion(rdfs:comment :subsumesContentInstance "A BinaryPredicate relating two
 instances of ContentBearingPhysical.  (subsumesContentInstance ?OBJ1 ?OBJ2)
 means that the content expressed by ?OBJ2 is part of the content expressed
@@ -23788,7 +23794,10 @@ by ?OBJ1.  An example is the relationship between a handwritten poem and
 one of its stanzas.  Note that this is a relation between instances,
 rather than Classes.  If one wants to assert a content relationship
 between Classes, e.g. between the version of an intellectual work and a
-part of that work, the relation subsumesContentClass should be used."@en)
+part of that work, the relation subsumesContentClass should be used.
+The relation is not antisymmetric: two distinct objects, such as a
+handwritten draft of a letter and a typed copy of it, each subsume the
+content of the other (see equivalentContentInstance)."@en)
 AnnotationAssertion(rdfs:comment :subsumingExternalConcept "(subsumingExternalConcept
 ?STRING ?THING ?LANGUAGE) means that the SUMO concept ?THING subsumes
 the meaning of ?STRING in ?LANGUAGE, i.e. the concept ?THING is broader

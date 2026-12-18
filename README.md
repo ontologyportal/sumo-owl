@@ -12,13 +12,13 @@ OWL reasoners, RDF stores), and the SUO-KIF with a first-order prover for the re
 
 | file | source | classes | object properties | individuals | axioms |
 |---|---|---:|---:|---:|---:|
-| `Merge.owl` | `Merge.kif` (the upper ontology) | 722 | 310 | 641 | 4,503 |
-| `Merge-Mid.owl` | `Merge.kif` + `Mid-level-ontology.kif` | 2,506 | 599 | 1,610 | 12,181 |
-| `SUMO.owl` | Merge, Mid-level and 54 domain ontologies (56 files) | 8,186 | 1,405 | 19,365 | 109,244 |
+| `Merge.owl` | `Merge.kif` (the upper ontology) | 722 | 310 | 641 | 4,507 |
+| `Merge-Mid.owl` | `Merge.kif` + `Mid-level-ontology.kif` | 2,506 | 599 | 1,610 | 12,185 |
+| `SUMO.owl` | Merge, Mid-level and 54 domain ontologies (56 files) | 8,614 | 1,405 | 19,378 | 110,780 |
 
 - `.owl` files are RDF/XML; each has a `.ofn` twin in OWL 2 Functional-Style Syntax with
   the same axioms.
-- Translated from [ontologyportal/sumo@12426cd7](https://github.com/ontologyportal/sumo/commit/12426cd7).
+- Translated from [ontologyportal/sumo@bfc40bd1](https://github.com/ontologyportal/sumo/commit/bfc40bd1).
   `SUMO.owl` covers the constituents of the standard `SUMO` knowledge base in Sigma's
   `config.xml`.
 - `SHA256SUMS` lists the files' checksums.
@@ -106,7 +106,7 @@ Language tags map SUMO language instances (`EnglishLanguage`, `FrenchLanguage`,
   `modalAttribute`, `believes`, ...) and quantification over relations.
 - Terms whose names are not valid XML names.
 
-About 74% of SUMO's sentences (108,626 of 147,075) are translated.
+About 74% of SUMO's sentences (110,161 of 148,610) are translated.
 
 ### Keeping the result OWL 2 DL
 
@@ -142,7 +142,7 @@ ships.  All three pass every check:
 - Unsatisfiable classes were checked two ways: by full HermiT classification (Merge,
   Merge-Mid), and by giving every named class a fresh individual and checking the whole
   ontology stays consistent (all three).  The second shows no class is unsatisfiable
-  and takes minutes; full classification of `SUMO.owl` with its 19,365 individuals takes
+  and takes minutes; full classification of `SUMO.owl` with its 19,378 individuals takes
   hours.
 - `SUMO.owl` opens in Protege's default 500 MB, but running HermiT on it from Protege
   needs more memory: raise `-Xmx` in Protege's `run.sh` (or `Protege.l4j.ini` on

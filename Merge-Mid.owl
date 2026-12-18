@@ -8,7 +8,7 @@
      xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
   <rdf:Description rdf:about="http://www.ontologyportal.org/Merge-Mid.owl">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
-    <rdfs:comment xml:lang="en">The fragment of SUMO's upper and mid-level ontologies (Merge.kif and Mid-level-ontology.kif) expressible in OWL 2 DL, translated from SUO-KIF (ontologyportal/sumo commit 12426cd7) by sigmakee-rs.  The SUO-KIF source at www.ontologyportal.org is authoritative; axioms with no OWL 2 DL counterpart are omitted.  Terms use the http://www.ontologyportal.org/SUMO.owl# namespace in every SUMO OWL file.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The fragment of SUMO&#x27;s upper and mid-level ontologies (Merge.kif and Mid-level-ontology.kif) expressible in OWL 2 DL, translated from SUO-KIF (ontologyportal/sumo commit bfc40bd1) by sumo-owl with sigmakee-rs.  The SUO-KIF source at www.ontologyportal.org is authoritative; axioms with no OWL 2 DL counterpart are omitted.  Terms use the http://www.ontologyportal.org/SUMO.owl# namespace in every SUMO OWL file.</rdfs:comment>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologyportal.org/SUMO.owl#ACPowerSource">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -38422,7 +38422,9 @@ elements of the Set ?SET1 are also elements of the Set ?SET2.</rdfs:comment>
     <rdfs:range rdf:resource="http://www.ontologyportal.org/SUMO.owl#ContentBearingPhysical"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
     <rdf:type rdf:resource="http://www.ontologyportal.org/SUMO.owl#BinaryPredicate"/>
-    <rdf:type rdf:resource="http://www.ontologyportal.org/SUMO.owl#PartialOrderingRelation"/>
+    <rdf:type rdf:resource="http://www.ontologyportal.org/SUMO.owl#ReflexiveRelation"/>
+    <rdf:type rdf:resource="http://www.ontologyportal.org/SUMO.owl#TotalValuedRelation"/>
+    <rdf:type rdf:resource="http://www.ontologyportal.org/SUMO.owl#TransitiveRelation"/>
     <sumo:relatedInternalConcept rdf:resource="http://www.ontologyportal.org/SUMO.owl#subsumesContentClass"/>
     <rdfs:comment xml:lang="en">A BinaryPredicate relating two
 instances of ContentBearingPhysical.  (subsumesContentInstance ?OBJ1 ?OBJ2)
@@ -38431,7 +38433,10 @@ by ?OBJ1.  An example is the relationship between a handwritten poem and
 one of its stanzas.  Note that this is a relation between instances,
 rather than Classes.  If one wants to assert a content relationship
 between Classes, e.g. between the version of an intellectual work and a
-part of that work, the relation subsumesContentClass should be used.</rdfs:comment>
+part of that work, the relation subsumesContentClass should be used.
+The relation is not antisymmetric: two distinct objects, such as a
+handwritten draft of a letter and a typed copy of it, each subsume the
+content of the other (see equivalentContentInstance).</rdfs:comment>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologyportal.org/SUMO.owl#successorAttribute">
     <rdfs:domain rdf:resource="http://www.ontologyportal.org/SUMO.owl#Attribute"/>
@@ -39162,14 +39167,16 @@ also exists.</rdfs:comment>
     <rdf:type rdf:resource="http://www.ontologyportal.org/SUMO.owl#IrreflexiveRelation"/>
     <rdf:type rdf:resource="http://www.ontologyportal.org/SUMO.owl#TransitiveRelation"/>
     <rdfs:comment xml:lang="en">(subField ?FIELD1 ?FIELD2) means that ?FIELD1 is a proper
-part of the  ?FIELD2.  For example, Physiology is a subField of
+part of the ?FIELD2.  For example, Physiology is a subField of
 Biology.</rdfs:comment>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologyportal.org/SUMO.owl#subsumesContentClass">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ReflexiveProperty"/>
     <rdf:type rdf:resource="http://www.ontologyportal.org/SUMO.owl#BinaryPredicate"/>
-    <rdf:type rdf:resource="http://www.ontologyportal.org/SUMO.owl#PartialOrderingRelation"/>
+    <rdf:type rdf:resource="http://www.ontologyportal.org/SUMO.owl#ReflexiveRelation"/>
+    <rdf:type rdf:resource="http://www.ontologyportal.org/SUMO.owl#TotalValuedRelation"/>
+    <rdf:type rdf:resource="http://www.ontologyportal.org/SUMO.owl#TransitiveRelation"/>
     <rdfs:comment xml:lang="en">A BinaryPredicate that relates two
 subclasses of ContentBearingPhysical.  (subsumesContentClass ?CLASS1
 ?CLASS2) means that the content expressed by each instance of ?CLASS2 is
@@ -39181,7 +39188,9 @@ instances, the Predicate subsumesContentInstance can be used.  Note
 that subsumesContentClass is needed in many cases.  Consider, for
 example, the relation between the King James edition of the Bible and its
 Book of Genesis.  This relation holds for every copy of this edition and
-not just for a single instance.</rdfs:comment>
+not just for a single instance.  The relation is not antisymmetric: two
+distinct classes, such as the English and Russian editions of a novel,
+each subsume the content of the other (see equivalentContentClass).</rdfs:comment>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.ontologyportal.org/SUMO.owl#version">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
